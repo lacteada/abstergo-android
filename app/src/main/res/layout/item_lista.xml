@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    android:background="@color/tarjeta"
+    android:background="@drawable/fondo_tarjeta"
     android:fontFamily="sans-serif"
     android:padding="16dp"
     android:textColor="@color/texto"

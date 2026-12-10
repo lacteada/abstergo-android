@@ -41,19 +41,16 @@ class AccountRecovery : ActividadBase() {
         val email = emailInput.text.toString().trim()
         emailInput.error = null
 
-        when {
-            email.isEmpty() -> {
-                emailInput.error = "El correo es obligatorio"
-                emailInput.requestFocus()
+        val fallas = buildList {
+            if (email.isEmpty()) {
+                add(emailInput to "Escriba su correo")
+            } else if (!Patrones.correoValido(email)) {
+                add(emailInput to "El correo no tiene un formato válido")
             }
-
-            !Patrones.correoValido(email) -> {
-                emailInput.error = "Correo inválido"
-                emailInput.requestFocus()
-            }
-
-            else -> enviarCodigo(email)
         }
+        if (!revisar("Revise su correo", fallas)) return
+
+        enviarCodigo(email)
     }
 
     private fun enviarCodigo(email: String) {

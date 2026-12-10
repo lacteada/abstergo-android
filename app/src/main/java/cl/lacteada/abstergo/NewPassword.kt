@@ -7,6 +7,8 @@ import android.widget.EditText
 import androidx.lifecycle.lifecycleScope
 import cl.lacteada.abstergo.data.Api
 import cl.lacteada.abstergo.data.NewPasswordRequest
+import cl.lacteada.abstergo.data.mensajeDelServidor
+import cl.lacteada.abstergo.dominio.Clave
 import cn.pedant.SweetAlert.SweetAlertDialog
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
@@ -27,6 +29,8 @@ class NewPassword : ActividadBase() {
         btnSave = findViewById(R.id.btnsavepassword)
         btnBack = findViewById(R.id.btnbacknewpassword)
 
+        newPassword.mostrarRequisitosClave(findViewById(R.id.listaRequisitos))
+
         btnBack.setOnClickListener { finish() }
         btnSave.setOnClickListener { validarYGuardar() }
     }
@@ -38,24 +42,21 @@ class NewPassword : ActividadBase() {
         newPassword.error = null
         confirmPassword.error = null
 
-        when {
-            pass.length < LARGO_MINIMO -> {
-                newPassword.error = "Mínimo $LARGO_MINIMO caracteres"
-                newPassword.requestFocus()
+        val fallas = buildList {
+            if (pass.isEmpty()) {
+                add(newPassword to "Escriba la contraseña nueva")
+            } else if (!Clave.cumple(pass)) {
+                add(newPassword to "Falta: ${Clave.detalleFaltantes(pass)}")
             }
-
-            confirm.isEmpty() -> {
-                confirmPassword.error = "Confirme su contraseña"
-                confirmPassword.requestFocus()
+            if (confirm.isEmpty()) {
+                add(confirmPassword to "Repita la contraseña")
+            } else if (pass != confirm) {
+                add(confirmPassword to "Las contraseñas no coinciden")
             }
-
-            pass != confirm -> {
-                confirmPassword.error = "Las contraseñas no coinciden"
-                confirmPassword.requestFocus()
-            }
-
-            else -> guardar(pass)
         }
+        if (!revisar("Revise la contraseña", fallas)) return
+
+        guardar(pass)
     }
 
     private fun guardar(pass: String) {
@@ -81,7 +82,7 @@ class NewPassword : ActividadBase() {
                 dialogo.terminar(
                     SweetAlertDialog.ERROR_TYPE,
                     "No se pudo guardar",
-                    "Revise los requisitos de la contraseña.",
+                    mensajeDelServidor(e),
                 )
             } catch (e: Exception) {
                 dialogo.terminar(
@@ -91,9 +92,5 @@ class NewPassword : ActividadBase() {
                 )
             }
         }
-    }
-
-    private companion object {
-        const val LARGO_MINIMO = 8
     }
 }

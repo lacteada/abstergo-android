@@ -125,3 +125,28 @@ Un vacío de verificación no es un hallazgo. Queda anotado como tal.
 - `/design typeset` — escala de cuatro pasos con razón mínima de 1.3.
 - `/design surface` — estado vacío del listado y aviso de fallo de sincronización.
 - `/design relayout` — jerarquía en la pantalla de sensores.
+
+---
+
+## Correcciones aplicadas (misma fecha, commit `4b54422`)
+
+- **#1** · `contentDescription="Linterna"` y `"Ampolleta"`, con el nombre visible debajo de cada uno.
+- **#2** · etiqueta `labelFor` al grupo de los seis dígitos.
+- **#3** · etiqueta visible sobre los 14 campos; la pista queda solo como ejemplo donde aporta.
+- **#4** · `ScrollView` con `fillViewport` en login, recuperación, contraseña nueva y registro.
+- **#5** · un solo acento (verde azulado) y un par semántico para éxito y error.
+- **#6** · estado vacío en el listado, con mensaje distinto para vacío y para sin resultados.
+- **#7** · aviso de fallo de sincronización, con la cantidad pendiente y el motivo.
+- **#8** · escala de cuatro pasos (30 / 23 / 17 / 13) con razones de 1.30, 1.35 y 1.31.
+- **#9** · en sensores, la temperatura es la lectura principal y humedad y UV quedan secundarias.
+- **#10** · "Recuperar cuenta" → "Recuperar contraseña".
+- **#11** · `README.md` y `AGENTS.md` actualizados.
+- **#12** · `item_lista.xml` usa la paleta.
+- **#13** · el contador anuncia el vencimiento, no cada segundo.
+
+**Sin tocar**: el splash de 7 segundos (fue un WATCH, no un hallazgo con acción).
+
+**Veredicto vigente: Needs changes.** No queda ningún HIGH en pie; lo abierto es el pulido que la revisión aún no re-evaluó.
+
+**Nota de verificación**: el arreglo compila (`assembleDebug --rerun-tasks` → BUILD SUCCESSFUL) y quedó instalado, pero los estados nuevos (vacío y fallo de sincronización) y el contraste sobre el fondo animado **no se probaron en ejecución**. Siguen siendo vacíos de verificación, no aciertos confirmados.
+

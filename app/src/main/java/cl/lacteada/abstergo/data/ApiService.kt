@@ -1,12 +1,14 @@
 package cl.lacteada.abstergo.data
 
 import retrofit2.Call
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 /** El contrato de `/api/v1/`. Las rutas y los campos están en inglés. */
 interface ApiService {
@@ -40,16 +42,52 @@ interface ApiService {
     @POST("api/v1/auth/new-password/")
     suspend fun newPassword(@Body body: NewPasswordRequest): Message
 
-    // ------------------------------------------------------------- Usuarios
-    @GET("api/v1/users/")
-    suspend fun users(): Page<User>
+    // ------------------------------------------------------------------ IoT
+    @GET("api/v1/iot/departments/")
+    suspend fun departments(): Page<Departamento>
 
-    @POST("api/v1/users/")
-    suspend fun createUser(@Body body: User): User
+    @GET("api/v1/iot/residents/")
+    suspend fun residents(@Query("department") department: Int? = null): Page<ResidenteIot>
 
-    @PATCH("api/v1/users/{id}/")
-    suspend fun updateUser(@Path("id") id: Int, @Body body: User): User
+    @POST("api/v1/iot/residents/")
+    suspend fun createResidente(@Body body: ResidenteRequest): ResidenteIot
 
-    @DELETE("api/v1/users/{id}/")
-    suspend fun deleteUser(@Path("id") id: Int)
+    @PATCH("api/v1/iot/residents/{id}/")
+    suspend fun updateResidente(@Path("id") id: Int, @Body body: ResidentePatch): ResidenteIot
+
+    @DELETE("api/v1/iot/residents/{id}/")
+    suspend fun deleteResidente(@Path("id") id: Int): Response<Unit>
+
+    @GET("api/v1/iot/sensors/")
+    suspend fun sensors(@Query("department") department: Int? = null): Page<SensorIot>
+
+    @GET("api/v1/iot/sensors/{id}/")
+    suspend fun sensor(@Path("id") id: Int): SensorIot
+
+    @POST("api/v1/iot/sensors/")
+    suspend fun createSensor(@Body body: SensorRequest): SensorIot
+
+    @PATCH("api/v1/iot/sensors/{id}/")
+    suspend fun updateSensor(@Path("id") id: Int, @Body body: SensorRequest): SensorIot
+
+    @PATCH("api/v1/iot/sensors/{id}/")
+    suspend fun updateSensorStatus(@Path("id") id: Int, @Body body: SensorEstadoRequest): SensorIot
+
+    @DELETE("api/v1/iot/sensors/{id}/")
+    suspend fun deleteSensor(@Path("id") id: Int): Response<Unit>
+
+    @GET("api/v1/iot/access-events/")
+    suspend fun accessEvents(@Query("department") department: Int? = null): Page<EventoAcceso>
+
+    @GET("api/v1/iot/barrier/{id}/")
+    suspend fun barrier(@Path("id") department: Int): Barrera
+
+    @POST("api/v1/iot/barrier/{id}/")
+    suspend fun barrierAction(
+        @Path("id") department: Int,
+        @Body body: BarreraAccion,
+    ): Barrera
+
+    @GET("api/v1/iot/last-scan/")
+    suspend fun lastScan(@Query("department") department: Int): UltimoUid
 }

@@ -1,8 +1,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PROYECTOPENKA" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
+    <!-- Tema claro institucional: rojo municipal, fondo gris y tarjetas blancas. -->
+    <style name="Base.Theme.PROYECTOPENKA" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/acento_oscuro</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowAnimationStyle">@style/FadeTransition</item>
+        <item name="colorPrimary">@color/acento</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto</item>
     </style>
 
     <style name="FadeTransition" parent="@android:style/Animation.Activity">

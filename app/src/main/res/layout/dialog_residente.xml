@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="Correo de una cuenta existente" />
+
+    <EditText
+        android:id="@+id/dialogResidenteEmail"
+        style="@style/Campo"
+        android:layout_marginTop="6dp"
+        android:autofillHints="emailAddress"
+        android:hint="nombre@dominio.cl"
+        android:inputType="textEmailAddress" />
+
+    <Switch
+        android:id="@+id/dialogResidenteAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="Administrador del departamento"
+        android:textColor="@color/texto"
+        android:textSize="16sp" />
+
+</LinearLayout>

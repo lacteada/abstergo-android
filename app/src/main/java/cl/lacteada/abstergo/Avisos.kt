@@ -1,9 +1,9 @@
 package cl.lacteada.abstergo
 
 import android.content.Context
+import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
 import cn.pedant.SweetAlert.SweetAlertDialog
-import retrofit2.HttpException
 
 /** Un aviso simple, con el tipo de SweetAlert que se le pida. */
 fun Context.aviso(titulo: String, texto: String, tipo: Int = SweetAlertDialog.ERROR_TYPE) {
@@ -15,13 +15,22 @@ fun Context.aviso(titulo: String, texto: String, tipo: Int = SweetAlertDialog.ER
         .show()
 }
 
-/** El título que corresponde a un error de la API. */
-fun tituloDeError(e: Exception): String =
-    if (e is HttpException && e.code() == 403) "Sin permiso" else "No se pudo completar"
+/**
+ * Deja a la vista lo que falló en un formulario.
+ *
+ * Marca cada campo con su mensaje (el subrayado rojo de Android) y además los
+ * enumera en un aviso, para que una validación fallida no pase desapercibida en
+ * un campo que ni siquiera tiene el foco. Devuelve true si no hubo nada que
+ * informar.
+ */
+fun AppCompatActivity.revisar(titulo: String, fallas: List<Pair<EditText, String>>): Boolean {
+    if (fallas.isEmpty()) return true
 
-/** El texto que corresponde a un error de la API. */
-fun textoDeError(e: Exception, alternativo: String): String =
-    if (e is HttpException && e.code() == 403) "Tu rol no permite esta acción." else alternativo
+    fallas.forEach { (campo, mensaje) -> campo.error = mensaje }
+    fallas.first().first.requestFocus()
+    aviso(titulo, fallas.joinToString("\n") { "• ${it.second}" }, SweetAlertDialog.WARNING_TYPE)
+    return false
+}
 
 /** Un diálogo de progreso, para esperar una llamada de red. */
 fun AppCompatActivity.dialogoProgreso(mensaje: String = "Un momento..."): SweetAlertDialog =

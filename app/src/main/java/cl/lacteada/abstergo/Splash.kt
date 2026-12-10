@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.WindowManager
 import cl.lacteada.abstergo.data.Api
 import com.airbnb.lottie.LottieAnimationView
 
@@ -14,15 +13,11 @@ class Splash : ActividadBase() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_FULLSCREEN,
-            WindowManager.LayoutParams.FLAG_FULLSCREEN,
-        )
         findViewById<LottieAnimationView>(R.id.lottieAnimationView).playAnimation()
 
         Handler(Looper.getMainLooper()).postDelayed({
             // Con sesión guardada entra directo al menú; si no, al login.
-            val destino = if (Api.sesion.haySesion()) MainMenu::class.java
+            val destino = if (Api.sesion.haySesion()) Inicio::class.java
             else MainActivity::class.java
             startActivity(Intent(this, destino))
             finish()

@@ -7,7 +7,9 @@ de `abstergo` (`https://github.com/lacteada/abstergo`).
 
 ## 1. Cómo se trabaja acá
 
+- Referencia de arquitectura global: `~/SYSTEM_ARCHITECTURE.md`.
 - Implementa el cambio directamente y reporta lo que quedó.
+- Toda modificación de contratos DTOs o lógica de negocio **requiere actualizar la documentación** (`README.md`, `data/Dtos.kt`) antes de cerrar la tarea.
 - El trabajo no está cerrado hasta que `./gradlew :app:assembleDebug` pase.
 - Termina con un resumen corto: qué cambió y el resultado del build.
 
@@ -42,8 +44,10 @@ La regla rectora del código. Si algo entra en duda, gana esta sección.
   `documento_tecnico.md` §18.3 del repo del backend).
 - Las pantallas heredan de `ActividadBase`; no repitas el manejo de insets.
 - Los avisos y los diálogos salen de `Avisos.kt`.
-- Las reglas de negocio (RUT, correo, catálogos) viven en `dominio/`, no en una
-  actividad.
+- Las reglas de negocio (correo, catálogos, sesión IoT) viven en `dominio/`, no
+  en una actividad.
+- Las pantallas de datos IoT no llaman a `Api.service` directamente: pasan por
+  `data/IotRepositorio.kt` y reciben `Resultado`.
 
 ---
 
@@ -55,10 +59,10 @@ app/src/main/java/cl/lacteada/abstergo/
 ├── Avisos.kt             # avisos, errores y diálogos
 ├── FiltroTexto.kt        # el TextWatcher de las búsquedas
 ├── ListaAdapter.kt       # el adapter de los listados
-├── Permisos.kt           # lo que el rol permite, según /auth/me/
 ├── SesionUI.kt           # volver al login si la sesión se cayó
-├── data/                 # contrato con la API y base local: DTO, servicio, sesión y SQLite
-└── dominio/              # reglas del negocio: RUT y patrones de entrada
+├── data/                 # contrato con la API: DTO, servicio, sesión, repositorio
+├── ui/                   # estado y refresco compartidos por las pantallas
+└── dominio/              # reglas del negocio: catálogos, patrones y sesión IoT
 ```
 
 ---
